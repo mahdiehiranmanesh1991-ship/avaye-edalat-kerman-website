@@ -1164,3 +1164,293 @@ body::after { border-color: rgba(161,98,7,.10); }
   .hero-mag__collage { inset: 110px -62% 0 -20%; opacity: .34; }
   .hero-mag__card > div { grid-template-columns: 1fr; }
 }
+
+/* =====================================================================
+   Formal reading pass — reversible.
+   Persian display type was tracked and leaded like a Latin poster
+   (line-height .86, letter-spacing -4px, weight 950), and the hero
+   collage overlapped the headline. This block restores a law-firm
+   composition in the mark's forest green and gold, without new assets.
+   ===================================================================== */
+:root {
+  --navy: #14382c;
+  --navy-700: #1c4d3c;
+  --navy-900: #0c241c;
+  --muted: #455462;
+}
+
+.btn,
+.section__title,
+.section__eyebrow,
+.page-hero__title,
+.article-head h1,
+.brand__text strong,
+.bento__tag,
+.post-card__cat,
+.bento__pill,
+.article-cat,
+.resume__role {
+  letter-spacing: 0;
+}
+
+.section__title,
+.page-hero__title,
+.article-head h1 {
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.section { padding: clamp(52px, 7vw, 88px) 0; }
+
+.service__icon::before,
+.feature__icon::before,
+.process__num,
+.article-body .step__n {
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.hero--magazine {
+  min-height: 0;
+  padding: 0;
+  color: #f7f4ee;
+  background:
+    radial-gradient(720px 420px at 100% -10%, rgba(201, 162, 75, .22), transparent 58%),
+    linear-gradient(165deg, #0c241c 0%, #14402e 46%, #123528 100%);
+  border-bottom: 3px solid #c9a24b;
+  overflow: hidden;
+}
+
+.hero--magazine::before,
+.hero--magazine::after,
+.hero-mag__grain,
+.hero-mag__nav,
+.hero-mag__folder,
+.hero-mag__script,
+.hero-mag__note,
+.hero-mag__paper {
+  display: none;
+}
+
+.hero-mag {
+  min-height: 0;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(260px, .88fr);
+  grid-template-areas:
+    "copy media"
+    "card media";
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: 22px;
+  align-items: stretch;
+  padding: 28px 0 32px;
+}
+
+.hero-mag__copy {
+  grid-area: copy;
+  max-width: none;
+  padding-top: 8px;
+}
+
+.hero-mag__eyebrow {
+  color: #e6d3a1;
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 12px;
+}
+
+.hero-mag__copy h1 {
+  color: #fff;
+  font-size: clamp(1.85rem, 3.1vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.hero-mag__copy p {
+  max-width: 40rem;
+  margin-top: 14px;
+  color: rgba(247, 244, 238, .88);
+  font-size: 1.05rem;
+  line-height: 1.95;
+}
+
+.hero-mag__values { margin-top: 18px; gap: 8px; }
+
+.hero-mag__values li {
+  border-color: rgba(201, 162, 75, .55);
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.hero-mag__actions { margin-top: 22px; }
+
+.hero-mag__collage {
+  grid-area: media;
+  position: relative;
+  inset: auto;
+  inset-block: auto;
+  inset-inline: auto;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  min-height: 100%;
+  opacity: 1;
+  align-self: stretch;
+  padding: 10px;
+  border-radius: 20px;
+  background: #f3ead7;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .28);
+  overflow: hidden;
+}
+
+.hero-mag__photo,
+.hero-mag__photo--main {
+  position: absolute;
+  inset: 10px;
+  width: auto;
+  height: auto;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  transform: none;
+  border: 0;
+  border-radius: 12px;
+  background: #10281f;
+  box-shadow: none;
+}
+
+.hero-mag__photo img {
+  mix-blend-mode: normal;
+  filter: grayscale(.18) contrast(1.05) brightness(1.04);
+  object-fit: cover;
+}
+
+.hero-mag__card {
+  grid-area: card;
+  position: relative;
+  z-index: 2;
+  top: auto;
+  right: auto;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0;
+  padding: 20px 20px 16px;
+  border-radius: 16px;
+  background: #f6f1e6;
+  color: #14382c;
+  border: 1px solid rgba(201, 162, 75, .45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .16);
+}
+
+.hero-mag__card > div {
+  grid-template-columns: 1fr;
+  gap: 4px;
+  align-items: start;
+  margin-bottom: 12px;
+}
+
+.hero-mag__card strong {
+  font-size: 1.28rem;
+  line-height: 1.5;
+  font-weight: 800;
+  color: #14382c;
+}
+
+.hero-mag__card span { color: #455462; font-size: .95rem; line-height: 1.75; }
+
+.hero-mag__card input,
+.hero-mag__card button {
+  height: 48px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.hero-mag__card input {
+  background: #fff;
+  border: 1.5px solid #e4dcc8;
+  color: #14382c;
+}
+
+.hero-mag__card button { background: #14402e; color: #f6f1e6; }
+
+.hero-mag__card button:hover { background: #0c241c; }
+
+@media (max-width: 980px) {
+  .hero--magazine { min-height: 0; }
+  .hero-mag {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "media"
+      "copy"
+      "card";
+    min-height: 0;
+    row-gap: 18px;
+    padding: 16px 0 28px;
+  }
+  .hero-mag__collage {
+    height: 168px;
+    min-height: 168px;
+    inset: auto;
+    opacity: 1;
+    width: 100%;
+  }
+  .hero-mag__copy { padding-top: 2px; }
+  .hero-mag__copy h1 {
+    font-size: clamp(1.7rem, 7.4vw, 2.15rem);
+    line-height: 1.55;
+    letter-spacing: 0;
+    font-weight: 800;
+  }
+  .hero-mag__card { margin-top: 0; max-width: none; }
+  .hero-mag__actions .btn { flex: 1 1 9rem; }
+}
+
+@media (max-width: 860px) {
+  .header {
+    background: rgba(248, 247, 244, .97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    overflow: visible;
+  }
+  .nav {
+    inset: 0 0 0 auto;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(19rem, 78vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 88px 20px 28px;
+    background: #f7f4ee;
+    border-inline-end: 3px solid #c9a24b;
+    box-shadow: none;
+    transform: translate3d(110%, 0, 0);
+    z-index: 140;
+  }
+  .nav.is-open {
+    transform: translate3d(0, 0, 0);
+    box-shadow: -18px 0 42px rgba(12, 36, 28, .2);
+  }
+  body::before,
+  body::after { display: none; }
+}
+
+@media (max-width: 640px) {
+  .topbar__contact a[aria-label="ایمیل"] { display: none; }
+  .brand { gap: 8px; }
+  .brand__text strong { font-size: .92rem; }
+  .brand__text small { font-size: .68rem; }
+  .hero-mag__collage { display: none; }
+  .hero-mag__actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-mag__actions .btn { width: 100%; }
+}
