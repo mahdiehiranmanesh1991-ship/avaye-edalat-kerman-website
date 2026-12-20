@@ -36,7 +36,6 @@ export interface Lawyer {
   /** پروانه وکالت */
   license?: string;
   /** مونوگرام نمایش‌داده‌شده در آواتار */
-  initial: string;
   family: string;
   avatar: string;
   specialty: string;

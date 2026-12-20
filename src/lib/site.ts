@@ -1,15 +1,15 @@
 import type { NavItem } from "@/types";
 
-const rawPhone = "989120243521"; // 0912 024 3521
+export const rawPhone = "989120243521"; // 0912 024 3521
 
 export const site = {
-  name: "گروه وکلای آوای عدالت کرمان",
+  name: "موسسه حقوقی آوای عدالت کریمان",
   shortName: "آوای عدالت",
   tagline: "وکالت و مشاوره تخصصی حقوقی",
   subtitle: "گروه وکلای دادگستری · کرمان",
   description:
-    "گروه وکلای آوای عدالت کرمان؛ حل اختلافات ملکی و دعاوی پیچیده حقوقی با بیش از یک دهه تجربه در محاکم استان کرمان. مشاوره تخصصی، وکالت دعاوی ملکی و تنظیم قراردادهای حرفه‌ای.",
-  url: "https://mahdiehiranmanesh1991-ship.github.io/avaye-edalat-kerman-website",
+    "موسسه حقوقی آوای عدالت کریمان؛ حل اختلافات ملکی و دعاوی پیچیده حقوقی با بیش از یک دهه تجربه در محاکم استان کرمان. مشاوره تخصصی، وکالت دعاوی ملکی و تنظیم قراردادهای حرفه‌ای.",
+  url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").origin,
   email: "info@avaye-edalat.ir",
   phoneDisplay: "۰۹۱۲-۰۲۴-۳۵۲۱",
   whatsapp: `https://wa.me/${rawPhone}`,

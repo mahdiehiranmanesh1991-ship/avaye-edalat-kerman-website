@@ -4,7 +4,7 @@ import { articles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "مقالات حقوقی",
-  description: "مقالات و یادداشت‌های حقوقی گروه وکلای آوای عدالت کرمان در زمینه دعاوی ملکی، خانواده، کیفری و تجاری.",
+  description: "مقالات و یادداشت‌های حقوقی موسسه حقوقی آوای عدالت کریمان در زمینه دعاوی ملکی، خانواده، کیفری و تجاری.",
 };
 
 export default function ArticlesPage() {

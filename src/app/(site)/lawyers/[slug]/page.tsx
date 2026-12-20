@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import Portrait from "@/components/Portrait";
 import { notFound } from "next/navigation";
 import { lawyers, getLawyer } from "@/lib/lawyers";
 import { site } from "@/lib/site";
-import { asset } from "@/lib/asset";
 
 export function generateStaticParams() {
   return lawyers.map((l) => ({ slug: l.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const l = getLawyer(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const l = getLawyer((await params).slug);
   if (!l) return { title: "وکیل یافت نشد" };
   const lic = l.license ? `؛ پروانه وکالت ${l.license}` : "";
   return { title: `رزومه ${l.name}`, description: `رزومه ${l.name}، ${l.role} در ${site.name}${lic}.` };
 }
 
-export default function LawyerPage({ params }: { params: { slug: string } }) {
-  const l = getLawyer(params.slug);
+export default async function LawyerPage({ params }: { params: Promise<{ slug: string }> }) {
+  const l = getLawyer((await params).slug);
   if (!l) notFound();
 
   return (
@@ -30,7 +29,7 @@ export default function LawyerPage({ params }: { params: { slug: string } }) {
           </nav>
 
           <header className="resume__head">
-            <Image className="resume__photo" src={asset(l.avatar)} alt={l.name} width={140} height={140} />
+            <Portrait lawyer={l} />
             <div>
               <h1>{l.name}</h1>
               <p className="resume__role">{l.role}</p>
