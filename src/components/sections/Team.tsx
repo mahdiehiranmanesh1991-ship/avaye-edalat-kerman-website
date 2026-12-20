@@ -1,18 +1,17 @@
 import Link from "next/link";
-import Image from "next/image";
+import Portrait from "@/components/Portrait";
 import SectionHead from "./SectionHead";
 import { lawyers } from "@/lib/lawyers";
-import { asset } from "@/lib/asset";
 
 export default function Team() {
   return (
     <section className="section team" id="team">
       <div className="container">
         <SectionHead eyebrow="تیم ما" title="وکلای آوای عدالت" lead="گروهی از حقوق‌دانان متعهد و باتجربه در خدمت شما." />
-        <div className="team__grid team__grid--3">
-          {lawyers.map((l, i) => (
+        <div className="team__grid">
+          {lawyers.slice(0, 2).map((l, i) => (
             <article className={`member reveal${i === 0 ? " member--lead" : ""}`} key={l.slug}>
-              <Image className="member__photo" src={asset(l.avatar)} alt={l.name} width={110} height={110} />
+              <Portrait lawyer={l} />
               <h3>{l.name}</h3>
               <p className="member__role">{l.role}</p>
               {l.license ? (

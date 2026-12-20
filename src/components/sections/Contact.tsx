@@ -8,7 +8,7 @@ export default function Contact() {
         <div className="contact__info reveal">
           <p className="section__eyebrow">در تماس باشید</p>
           <h2 className="section__title">درخواست مشاوره</h2>
-          <p>فرم چهارمرحله‌ای زیر را تکمیل کنید تا در اولین فرصت با شما تماس بگیریم. همچنین می‌توانید مستقیماً از راه‌های زیر در ارتباط باشید.</p>
+          <p>فرم سه‌مرحله‌ای زیر را تکمیل کنید تا در اولین فرصت با شما تماس بگیریم. همچنین می‌توانید مستقیماً از راه‌های زیر در ارتباط باشید.</p>
           <ul className="contact__list">
             <li>
               <span className="contact__ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z" /></svg></span>
